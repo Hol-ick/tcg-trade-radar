@@ -1,8 +1,6 @@
 name: Collect weekly snapshot
 
 on:
-  schedule:
-    - cron: "20 1 * * 1"
   workflow_dispatch:
     inputs:
       since:
@@ -27,6 +25,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: tcg-trade-radar-collect-week
+  cancel-in-progress: false
 
 jobs:
   collect:
